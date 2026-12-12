@@ -1,31 +1,22 @@
 ## FlyingBoat 1.1
 
-Літаючий човен для **My Summer Car** (MSCLoader 1.4.x).
+Fly the boat in **My Summer Car** · Літаючий човен для **My Summer Car** (MSCLoader 1.4.x).
 
-### Керування
-| Клавіша | Дія |
-|---|---|
-| **F** | увімкнути політ / посадка (лише в режимі водіння) |
-| Стрілки | тангаж / поворот |
-| Shift / Ctrl | газ / гальмо |
-| Space | набір висоти |
-| **R** | режим ACRO (бочки, петлі) |
-| Ctrl+F (на землі) | вимкнути вимогу режиму водіння (на випадок, якщо гра не виставляє `PlayerInCar` для човна) |
+### Install / Встановлення
+Download `FlyingBoat.dll` → put into `My Summer Car/Mods/`. / Завантажте `FlyingBoat.dll` → у `My Summer Car/Mods/`.
 
-### Що нового
-- **Оптимізація:** кешування перевірки землі, кешований HUD, менше алокацій за кадр, нормалізація кватерніона.
-- **Виправлено:** вильоти за карту після висадки, тремтіння при виході з режиму водіння, підказка «Get in the boat first» більше не з'являється, коли ви далеко від човна.
-- **Нове:** авто-посадка, якщо гравець покинув човен або вийшов з режиму водіння; пасажири літати не можуть.
-- **Підготовка до мультиплеєра:** формат мережевого пакета та інтерфейс `ISyncTransport`. Інтеграція з SummerSync ще не готова.
+### Controls / Керування
+**F** take off / land (drive mode only) · arrows pitch/turn · **Shift/Ctrl** throttle/brake · **Space** climb · **R** Arcade/ACRO
+**Ctrl+F** (on ground) toggles the drive-mode requirement.
 
-### Встановлення
-1. Завантажте `FlyingBoat.dll` нижче.
-2. Покладіть у `My Summer Car/Mods/` (замість старого `FlyingBoat.dll`).
-3. Потрібен MSCLoader 1.4.x.
+### Changes / Зміни
+- ⚡ **Optimization:** cached ground raycasts, cached HUD/GUIStyle, quaternion normalization, one boat transform write per frame
+- 🐛 **Fixed:** launches out of the map after exiting, shaking when leaving drive mode, "Get in the boat first!" popping up far from the boat
+- ✨ **New:** auto-landing if the player leaves the boat/drive mode; flight and ACRO require drive mode (no passenger flight)
+- 🧩 **Multiplayer groundwork:** 33-byte state packet + `ISyncTransport` (SummerSync integration not done yet)
 
-### Відомі обмеження
-- Збірку не перевірено на всіх сумісних версіях MSCLoader та гри.
-- Мультиплеєр (SummerSync) поки не підключено.
+### Known issues / Відомі проблеми
+- Drive-mode check relies on the game's `PlayerInCar` variable; not verified for the boat. Use **Ctrl+F** if flight is refused.
+- Singleplayer only for now. / Поки лише одиночна гра.
 
-### Збірка з вихідників
-`GAME="/шлях/до/My Summer Car" ./build.sh`, потрібен `mono-mcs`.
+Built against the game's .NET 2.0 profile. Full docs: see README. / Збірка під .NET 2.0 гри. Докладніше — у README.
